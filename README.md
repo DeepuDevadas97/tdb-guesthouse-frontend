@@ -1,32 +1,5 @@
-# React + TypeScript + Vite
+﻿# TDB Guest House Booking
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Use Node 22.13+ and npm. Run `npm ci`, then `npm run dev`. Verify with `npm test`, `npm run lint` and `npm run build`.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+React, strict TypeScript, Vite and Tailwind CSS. The in-memory API resets on reload. Set VITE_FAILURE_RATE=0 in .env.local for reliable manual testing or 1 for failures and restart Vite. Default 0.2, latency 200–1500 ms. Nights start today in IST. The fourth night is sold out. Use fictional ten-digit numbers only.
