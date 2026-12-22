@@ -1,4 +1,4 @@
-﻿import { useCallback, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { format, getGuestHouses, getRooms, nights, passed, type Room } from './api'
 import List from './List'
 import BookingForm from './BookingForm'
@@ -35,14 +35,29 @@ function Availability({ house, night }: { house: string; night: string }) {
 }
 
 function Search({ houses }: { houses: string[] }) {
-  const [house, setHouse] = useState(houses[0])
-  const [night, setNight] = useState(nights[1])
+  const [query, update] = useState(location.search)
+  const params = new URLSearchParams(query)
+  const house = houses.find(h => h === params.get('house')) ?? houses[0]
+  const night = nights.find(n => n === params.get('night')) ?? nights[1]
+
+  useEffect(() => {
+    history.replaceState(null, '', '?' + new URLSearchParams({ house, night }))
+    function back() { update(location.search) }
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [house, night])
+
+  function change(key: string, value: string) {
+    const next = new URLSearchParams({ house, night, [key]: value })
+    history.pushState(null, '', '?' + next)
+    update(location.search)
+  }
   return <>
     <div className="mb-8 grid gap-4 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2">
-      <label>Guest house<select value={house} onChange={e => setHouse(e.target.value)}>
+      <label>Guest house<select value={house} onChange={e => change('house', e.target.value)}>
         {houses.map(h => <option key={h}>{h}</option>)}
       </select></label>
-      <label>Night<select value={night} onChange={e => setNight(e.target.value)}>
+      <label>Night<select value={night} onChange={e => change('night', e.target.value)}>
         {nights.map(n => <option key={n} value={n}>{format(n)}</option>)}
       </select></label>
     </div>
