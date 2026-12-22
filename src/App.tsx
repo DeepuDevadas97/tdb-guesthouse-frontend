@@ -16,7 +16,7 @@ function Availability({ house, night }: { house: string; night: string }) {
   }, [revision])
   return <>
     <p ref={result} role="status" tabIndex={-1} className="my-4 font-bold text-teal-900">
-      {revision > 0 && t('Booking confirmed')}
+      {revision > 0 && !selected && t('Booking confirmed')}
     </p>
     <List key={revision} load={load}>{rooms =>
       <fieldset className="grid gap-4 sm:grid-cols-3">
