@@ -1,8 +1,10 @@
-﻿import { useEffect, useState, type ReactNode } from 'react'
+﻿import { useLanguage } from './language'
+import { useEffect, useState, type ReactNode } from 'react'
 
 type Props<T> = { load: () => Promise<T[]>; children: (items: T[]) => ReactNode }
 
 export default function List<T>({ load, children }: Props<T>) {
+  const { t } = useLanguage()
   const [items, setItems] = useState<T[]>()
   const [failed, setFailed] = useState(false)
   const [attempt, retry] = useState(0)
@@ -13,10 +15,10 @@ export default function List<T>({ load, children }: Props<T>) {
     return () => { active = false }
   }, [load, attempt])
 
-  if (failed) return <div role="alert">Could not load. <button onClick={() => {
+  if (failed) return <div role="alert">{t('Could not load.')} <button onClick={() => {
     setFailed(false)
     retry(attempt + 1)
-  }}>Retry</button></div>
-  if (!items) return <p role="status">Loading…</p>
-  return items.length ? children(items) : <p>No results</p>
+  }}>{t('Retry')}</button></div>
+  if (!items) return <p role="status">{t('Loading…')}</p>
+  return items.length ? children(items) : <p>{t('No results')}</p>
 }

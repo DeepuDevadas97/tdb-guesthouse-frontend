@@ -1,7 +1,9 @@
-﻿import { useEffect, useState } from 'react'
-import { cancelBooking, format, getBookings, passed, type Booking } from './api'
+﻿import { useLanguage } from './language'
+import { useEffect, useState } from 'react'
+import { cancelBooking, getBookings, passed, type Booking } from './api'
 
 export default function MyBookings() {
+  const { t, format } = useLanguage()
   const [items, setItems] = useState<Booking[]>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -25,7 +27,7 @@ export default function MyBookings() {
   }
 
   async function cancel(item: Booking) {
-    if (!items || !window.confirm('Cancel this booking?')) return
+    if (!items || !window.confirm(t('Cancel this booking?'))) return
     setBusy(true)
     setError('')
     setItems(items.map(b => b.id === item.id ? { ...b, cancelled: true } : b))
@@ -44,19 +46,19 @@ export default function MyBookings() {
       event.preventDefault()
       void search(String(new FormData(event.currentTarget).get('phone')))
     }}>
-      <label>Phone (10 digits)<input type="tel" onChange={() => { setItems(undefined); setError('') }} name="phone" pattern="[0-9]{10}" required disabled={busy} /></label>
-      <button disabled={busy}>Find bookings</button>
+      <label>{t('Phone (10 digits)')}<input type="tel" onChange={() => { setItems(undefined); setError('') }} name="phone" pattern="[0-9]{10}" required disabled={busy} /></label>
+      <button disabled={busy}>{t('Find bookings')}</button>
     </form>
-    {error && <p role="alert">{error}</p>}
-    {busy && <p role="status">Updating…</p>}
-    {items?.length === 0 && <p>No results</p>}
+    {error && <p role="alert">{t(error)}</p>}
+    {busy && <p role="status">{t('Updating…')}</p>}
+    {items?.length === 0 && <p>{t('No results')}</p>}
     {items?.map(item => <article key={item.id} className="space-y-3 rounded-xl bg-white p-6 shadow-sm">
-      <h2>{item.room.house} · {item.room.type}</h2>
-      <p>Check-in · {format(item.room.checkIn)} IST</p>
-      <p>Rooms · {item.count}</p>
-      <strong className="block" role="status">{item.cancelled ? 'Cancelled' : 'Confirmed'}</strong>
-      {!item.cancelled && (passed(item.room) ? <p>Check-in passed</p> :
-        <button disabled={busy} onClick={() => cancel(item)}>Cancel booking</button>)}
+      <h2>{t(item.room.house)} · {t(item.room.type)}</h2>
+      <p>{t('Check-in')} · {format(item.room.checkIn)} IST</p>
+      <p>{t('Rooms')} · {item.count}</p>
+      <strong className="block" role="status">{item.cancelled ? t('Cancelled') : t('Confirmed')}</strong>
+      {!item.cancelled && (passed(item.room) ? <p>{t('Check-in passed')}</p> :
+        <button disabled={busy} onClick={() => cancel(item)}>{t('Cancel booking')}</button>)}
     </article>)}
   </section>
 }
