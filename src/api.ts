@@ -34,7 +34,11 @@ export const passed = (room: Room) => Date.parse(room.checkIn) <= Date.now()
 export function createBooking(data: Request) {
   return call(() => {
     const prior = bookings.find(b => b.key === data.key)
-    if (prior) return prior
+    if (prior) {
+      if (prior.roomId !== data.roomId || prior.count !== data.count ||
+          prior.name !== data.name || prior.phone !== data.phone) throw Error('Key conflict')
+      return prior
+    }
     const room = inventory.find(r => r.id === data.roomId)
     if (!room || passed(room) || !Number.isInteger(data.count) ||
         data.count < 1 || data.count > room.remaining ||
@@ -55,4 +59,3 @@ export function cancelBooking(id: string) {
     return booking
   })
 }
-
