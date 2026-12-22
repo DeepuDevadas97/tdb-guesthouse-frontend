@@ -1,4 +1,5 @@
-﻿import { useCallback, useEffect, useState } from 'react'
+﻿import MyBookings from './MyBookings'
+import { useCallback, useEffect, useState } from 'react'
 import { format, getGuestHouses, getRooms, nights, passed, type Room } from './api'
 import List from './List'
 import BookingForm from './BookingForm'
@@ -66,6 +67,7 @@ function Search({ houses }: { houses: string[] }) {
 }
 
 export default function App() {
+  const [mine, showMine] = useState(false)
   return <>
     <header className="border-b-4 border-amber-500 bg-teal-950 text-white">
       <div className="mx-auto max-w-5xl px-5 py-9">
@@ -74,7 +76,8 @@ export default function App() {
       </div>
     </header>
     <main className="mx-auto max-w-5xl px-5 py-8">
-      <List load={getGuestHouses}>{houses => <Search houses={houses} />}</List>
+      <button className="mb-6" onClick={() => showMine(!mine)}>{mine ? 'Back to rooms' : 'My bookings'}</button>
+      {mine ? <MyBookings /> : <List load={getGuestHouses}>{houses => <Search houses={houses} />}</List>}
     </main>
   </>
 }
