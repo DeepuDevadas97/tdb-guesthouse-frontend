@@ -2,9 +2,6 @@
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: zone })
 export const nights = Array.from({ length: 7 }, (_, i) => day.format(Date.now() + i * 86400000))
 export const houses = ['Sannidhanam', 'Pamba', 'Nilakkal']
-export const format = (date: string) => new Date(date).toLocaleString('en-IN', {
-  timeZone: zone, dateStyle: 'medium', timeStyle: date.includes('T') ? 'short' : undefined,
-})
 
 const inventory = houses.flatMap(house => nights.flatMap((night, i) =>
   ['Standard', 'Deluxe', 'Family'].map((type, j) => ({
@@ -59,3 +56,4 @@ export function cancelBooking(id: string) {
     return booking
   })
 }
+
