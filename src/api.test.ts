@@ -1,5 +1,11 @@
-﻿import { expect, it, vi } from 'vitest'
+﻿import { afterEach, expect, it, vi } from 'vitest'
 import { createBooking, getRooms, nights, network } from './api'
+
+const rate = network.failureRate
+afterEach(() => {
+  network.failureRate = rate
+  vi.useRealTimers()
+})
 
 it('reserves two of eight and rejects overbooking', async () => {
   vi.useFakeTimers()
@@ -16,5 +22,6 @@ it('reserves two of eight and rejects overbooking', async () => {
   await vi.runAllTimersAsync()
   await rejected
   expect((await next)[0].remaining).toBe(6)
-  vi.useRealTimers()
+
 })
+
