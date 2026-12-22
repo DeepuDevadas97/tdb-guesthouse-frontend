@@ -14,7 +14,7 @@ const inventory = houses.flatMap(house => nights.flatMap((night, i) =>
   }))
 ))
 export type Room = typeof inventory[number]
-export type Request = { roomId: string; name: string; phone: string; count: number }
+export type Request = { key: string; roomId: string; name: string; phone: string; count: number }
 export type Booking = Request & { id: string; room: Room; cancelled: boolean }
 const bookings: Booking[] = []
 
@@ -33,6 +33,8 @@ export const passed = (room: Room) => Date.parse(room.checkIn) <= Date.now()
 
 export function createBooking(data: Request) {
   return call(() => {
+    const prior = bookings.find(b => b.key === data.key)
+    if (prior) return prior
     const room = inventory.find(r => r.id === data.roomId)
     if (!room || passed(room) || !Number.isInteger(data.count) ||
         data.count < 1 || data.count > room.remaining ||
@@ -53,3 +55,4 @@ export function cancelBooking(id: string) {
     return booking
   })
 }
+

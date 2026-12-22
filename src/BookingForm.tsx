@@ -1,21 +1,32 @@
-﻿import { useState, type FormEvent } from 'react'
+﻿import { useRef, useState, type FormEvent } from 'react'
 import { createBooking, passed, type Room } from './api'
 
 export default function BookingForm({ room, done }: { room: Room; done: () => void }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
 
+  const pending = useRef(false)
+  const keys = useRef(new Map<string, string>())
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending.current || passed(room)) return
+    pending.current = true
+    setError(false)
     const fields = new FormData(event.currentTarget)
     setBusy(true)
     try {
-      await createBooking({
+      const data = {
         roomId: room.id, name: String(fields.get('name')).trim(),
         phone: String(fields.get('phone')), count: Number(fields.get('count')),
-      })
+      }
+      const fingerprint = JSON.stringify(data)
+      const key = keys.current.get(fingerprint) ?? crypto.randomUUID()
+      keys.current.set(fingerprint, key)
+      await createBooking({ ...data, key })
       done()
     } catch {
+      pending.current = false
       setError(true)
       setBusy(false)
     }
