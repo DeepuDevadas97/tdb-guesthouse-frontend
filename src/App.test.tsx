@@ -18,3 +18,4 @@ it('ignores slow rooms after switching guest houses', async () => {
   expect(screen.getByText('Current')).toBeTruthy()
   vi.restoreAllMocks()
 }
+)
