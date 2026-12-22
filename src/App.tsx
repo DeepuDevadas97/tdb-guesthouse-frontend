@@ -41,10 +41,11 @@ function Search({ houses }: { houses: string[] }) {
   const night = nights.find(n => n === params.get('night')) ?? nights[1]
 
   useEffect(() => {
+    history.replaceState(null, '', '?' + new URLSearchParams({ house, night }))
     function back() { update(location.search) }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
-  }, [])
+  }, [house, night])
 
   function change(key: string, value: string) {
     const next = new URLSearchParams({ house, night, [key]: value })
