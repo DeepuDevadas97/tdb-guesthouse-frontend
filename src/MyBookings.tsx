@@ -44,7 +44,7 @@ export default function MyBookings() {
       event.preventDefault()
       void search(String(new FormData(event.currentTarget).get('phone')))
     }}>
-      <label>Phone (10 digits)<input type="tel" name="phone" pattern="[0-9]{10}" required disabled={busy} /></label>
+      <label>Phone (10 digits)<input type="tel" onChange={() => { setItems(undefined); setError('') }} name="phone" pattern="[0-9]{10}" required disabled={busy} /></label>
       <button disabled={busy}>Find bookings</button>
     </form>
     {error && <p role="alert">{error}</p>}
